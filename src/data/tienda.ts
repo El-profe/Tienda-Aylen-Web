@@ -83,11 +83,11 @@ export const CATEGORIAS_PRODUCTOS: CategoriaProducto[] = [
     id: 'recargas',
     titulo: 'Recargas y tarjetas',
     descripcion:
-      'Recargas telefónicas al instante y tarjetas para Entel, Tigo y Viva para que nunca te quedes sin saldo ni megas.',
-    destacado: 'Entel · Tigo · Viva',
-    ejemplos: ['Entel', 'Tigo', 'Viva'],
+      'Recargas telefónicas al instante y tarjetas para Entel y Tigo para que nunca te quedes sin saldo ni megas.',
+    destacado: 'Entel · Tigo',
+    ejemplos: ['Entel', 'Tigo', 'Saldo y megas'],
     consultaWhatsApp:
-      'Hola Tienda Aylen, quiero hacer una recarga o consultar por tarjetas (Entel, Tigo o Viva).',
+      'Hola Tienda Aylen, quiero hacer una recarga o consultar por tarjetas (Entel o Tigo).',
     acento: 'teal',
   },
   {

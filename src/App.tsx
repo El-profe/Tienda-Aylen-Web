@@ -517,9 +517,7 @@ export function App() {
             className="h-14 w-14 rounded-full border-2 border-[#F5B81C] object-cover shadow-md"
           />
           <div>
-            <p className="font-display text-lg font-bold text-white">
-              {TIENDA_INFO.nombre} · Nuevo Amanecer
-            </p>
+            <p className="font-display text-lg font-bold text-white">{TIENDA_INFO.nombre}</p>
             <p className="mt-1 text-xs text-amber-200/80">{TIENDA_INFO.direccion}</p>
             <p className="mt-1 text-xs text-amber-200/80">
               Atención diaria de {TIENDA_INFO.horarioApertura} a {TIENDA_INFO.horarioCierre} ·

@@ -433,10 +433,10 @@ export function App() {
                     </span>
                     <div>
                       <dt className="text-xs font-bold uppercase tracking-wider text-[#6B4433]">
-                        WhatsApp Business
+                        WhatsApp
                       </dt>
                       <dd className="mt-0.5 text-sm font-bold text-[#2D160E]">
-                        {TIENDA_INFO.telefonoDisplay}
+                        Atención directa por chat
                       </dd>
                     </div>
                   </div>
@@ -473,7 +473,7 @@ export function App() {
                 <div className="mt-4 overflow-hidden rounded-2xl border border-amber-200 bg-amber-50/40 shadow-inner">
                   <iframe
                     title="Mapa de ubicación de Tienda Aylen en Trinidad, Nuevo Amanecer"
-                    src="https://maps.google.com/maps?cid=6351280702769048007&t=&z=17&ie=UTF8&iwloc=&output=embed"
+                    src="https://maps.google.com/maps?q=-14.811136,-64.8740864&z=17&output=embed"
                     className="h-56 w-full border-0 sm:h-64"
                     loading="lazy"
                     referrerPolicy="no-referrer-when-downgrade"
@@ -499,7 +499,7 @@ export function App() {
                     className="inline-flex items-center justify-center gap-2 rounded-2xl border-2 border-emerald-500/30 bg-emerald-50 px-5 py-3.5 text-sm font-bold text-emerald-900 transition hover:bg-emerald-100"
                   >
                     <MessageCircle className="h-4 w-4 text-[#16A34A]" />
-                    <span>Chatear al {TIENDA_INFO.telefonoDisplay}</span>
+                    <span>Chatear por WhatsApp</span>
                   </a>
                 </div>
               </div>
@@ -520,8 +520,7 @@ export function App() {
             <p className="font-display text-lg font-bold text-white">{TIENDA_INFO.nombre}</p>
             <p className="mt-1 text-xs text-amber-200/80">{TIENDA_INFO.direccion}</p>
             <p className="mt-1 text-xs text-amber-200/80">
-              Atención diaria de {TIENDA_INFO.horarioApertura} a {TIENDA_INFO.horarioCierre} ·
-              WhatsApp {TIENDA_INFO.telefonoDisplay}
+              Atención diaria de {TIENDA_INFO.horarioApertura} a {TIENDA_INFO.horarioCierre}
             </p>
             <p className="mt-1.5 inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-amber-200">
               <QrCode className="h-3.5 w-3.5 text-[#F5B81C]" />

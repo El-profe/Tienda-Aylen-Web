@@ -6,12 +6,13 @@ import {
   Cookie,
   CupSoda,
   MapPin,
+  Menu,
   MessageCircle,
   Navigation,
   QrCode,
   ShoppingBasket,
   Smartphone,
-  Sparkles,
+  X,
 } from 'lucide-react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import logoTiendaAylen from './assets/logo-tienda-aylen.jpg';
@@ -110,6 +111,7 @@ function RevealOnScroll({
 }
 
 export function App() {
+  const [menuAbierto, setMenuAbierto] = useState(false);
   const estado = obtenerEstadoActual();
   const whatsappGeneral = crearLinkWhatsApp(
     'Hola Tienda Aylen, vi su página en Google Maps y quería hacer una consulta.'
@@ -117,11 +119,15 @@ export function App() {
 
   return (
     <div id="inicio" className="min-h-screen bg-[#FFFDF7] text-[#2D160E]">
-      {/* Barra superior limpia y compacta en móvil */}
+      {/* Barra superior limpia con menú hamburguesa en móvil */}
       <header className="sticky top-0 z-40 border-b border-amber-200/80 bg-[#FFFDF7]/95 backdrop-blur-md">
         <div className="awning-stripes h-1.5 w-full" aria-hidden="true" />
         <div className="mx-auto flex max-w-5xl items-center justify-between gap-2 px-4 py-2.5 sm:px-6">
-          <a href="#inicio" className="group flex shrink-0 items-center gap-2.5 sm:gap-3">
+          <a
+            href="#inicio"
+            onClick={() => setMenuAbierto(false)}
+            className="group flex shrink-0 items-center gap-2.5 sm:gap-3"
+          >
             <img
               src={logoTiendaAylen}
               alt="Logo Tienda Aylen"
@@ -132,16 +138,52 @@ export function App() {
             </span>
           </a>
 
-          <nav className="flex shrink-0 items-center gap-3.5 text-xs font-semibold text-[#5C3A2B] sm:gap-6 sm:text-sm">
+          {/* Navegación escritorio */}
+          <nav className="hidden shrink-0 items-center gap-6 text-sm font-semibold text-[#5C3A2B] sm:flex">
             <a href="#productos" className="whitespace-nowrap transition hover:text-[#D91E24]">
               Productos
             </a>
             <a href="#ubicacion" className="whitespace-nowrap transition hover:text-[#D91E24]">
-              <span className="sm:hidden">Ubicación</span>
-              <span className="hidden sm:inline">Horarios y Ubicación</span>
+              Horarios y Ubicación
             </a>
           </nav>
+
+          {/* Botón hamburguesa móvil */}
+          <button
+            type="button"
+            onClick={() => setMenuAbierto((prev) => !prev)}
+            aria-expanded={menuAbierto}
+            aria-label={menuAbierto ? 'Cerrar menú' : 'Abrir menú'}
+            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-amber-200 bg-white text-[#2D160E] shadow-xs transition hover:border-[#D91E24]/40 hover:text-[#D91E24] sm:hidden"
+          >
+            {menuAbierto ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
         </div>
+
+        {/* Menú desplegable móvil */}
+        {menuAbierto ? (
+          <nav
+            aria-label="Menú móvil"
+            className="border-t border-amber-200/80 bg-[#FFFDF7] px-4 py-3 sm:hidden"
+          >
+            <div className="flex flex-col gap-1">
+              <a
+                href="#productos"
+                onClick={() => setMenuAbierto(false)}
+                className="rounded-xl px-3 py-2.5 text-sm font-semibold text-[#2D160E] transition hover:bg-amber-50 hover:text-[#D91E24]"
+              >
+                Productos
+              </a>
+              <a
+                href="#ubicacion"
+                onClick={() => setMenuAbierto(false)}
+                className="rounded-xl px-3 py-2.5 text-sm font-semibold text-[#2D160E] transition hover:bg-amber-50 hover:text-[#D91E24]"
+              >
+                Horarios y Ubicación
+              </a>
+            </div>
+          </nav>
+        ) : null}
       </header>
 
       <main>
@@ -209,9 +251,9 @@ export function App() {
                 </div>
               </div>
 
-              {/* Columna visual con el logo oficial */}
+              {/* Columna visual con el logo oficial (solo escritorio) */}
               <div
-                className="animate-fade-in-up flex justify-center lg:col-span-5"
+                className="animate-fade-in-up hidden justify-center lg:col-span-5 lg:flex"
                 style={{ animationDelay: '100ms' }}
               >
                 <div className="relative flex flex-col items-center">
@@ -224,57 +266,17 @@ export function App() {
                     <img
                       src={logoTiendaAylen}
                       alt="Tienda Aylen - Tu tienda de barrio"
-                      className="h-56 w-56 rounded-full object-cover sm:h-68 sm:w-68"
+                      className="h-68 w-68 rounded-full object-cover"
                     />
                   </div>
 
-                  <div className="mt-4 flex flex-wrap justify-center gap-2 sm:mt-0">
-                    <div className="flex items-center gap-1.5 rounded-full border border-red-200 bg-[#D91E24] px-3.5 py-1.5 text-xs font-bold text-white shadow-md sm:absolute sm:-right-2 sm:top-4">
+                  <div className="flex flex-wrap justify-center gap-2">
+                    <div className="absolute -right-2 top-4 flex items-center gap-1.5 rounded-full border border-red-200 bg-[#D91E24] px-3.5 py-1.5 text-xs font-bold text-white shadow-md">
                       <Clock className="h-3.5 w-3.5 text-amber-200" />
                       <span>8:00 a.m. – 11:30 p.m.</span>
                     </div>
                   </div>
                 </div>
-              </div>
-            </div>
-
-            {/* Tarjetas de resumen rápido */}
-            <div
-              className="animate-fade-in-up mt-12 grid gap-3.5 sm:grid-cols-3"
-              style={{ animationDelay: '180ms' }}
-            >
-              <div className="rounded-2xl border border-amber-200/90 bg-white/90 p-4 shadow-xs backdrop-blur-sm">
-                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#D91E24]">
-                  <Clock className="h-4 w-4" />
-                  <span>Horario diario</span>
-                </div>
-                <p className="mt-1.5 text-base font-extrabold text-[#2D160E]">
-                  {TIENDA_INFO.horarioApertura} – {TIENDA_INFO.horarioCierre}
-                </p>
-                <p className="mt-0.5 text-xs font-medium text-[#6B4433]">Abierto todos los días</p>
-              </div>
-
-              <div className="rounded-2xl border border-amber-300 bg-gradient-to-br from-amber-50 to-amber-100/60 p-4 shadow-xs">
-                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-800">
-                  <Sparkles className="h-4 w-4 text-[#D91E24]" />
-                  <span>Pan de la tarde</span>
-                </div>
-                <p className="mt-1.5 text-base font-extrabold text-[#2D160E]">Desde las 4:00 p.m.</p>
-                <p className="mt-0.5 text-xs font-medium text-amber-900">
-                  {estado.panDisponible
-                    ? 'Horario de pan activo, consulta disponibilidad'
-                    : 'Llega cada tarde desde las 4:00 p.m.'}
-                </p>
-              </div>
-
-              <div className="rounded-2xl border border-amber-200/90 bg-white/90 p-4 shadow-xs backdrop-blur-sm">
-                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#D91E24]">
-                  <MapPin className="h-4 w-4" />
-                  <span>Ubicación</span>
-                </div>
-                <p className="mt-1.5 text-sm font-bold leading-snug text-[#2D160E]">
-                  {TIENDA_INFO.direccion}
-                </p>
               </div>
             </div>
           </div>

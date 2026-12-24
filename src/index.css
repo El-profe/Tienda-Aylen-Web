@@ -6,3 +6,17 @@
       sans-serif;
   }
 }
+
+.font-display {
+  font-family: 'Fredoka', 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+.awning-stripes {
+  background-image: repeating-linear-gradient(
+    90deg,
+    #d91e24 0px,
+    #d91e24 28px,
+    #fffdf7 28px,
+    #fffdf7 56px
+  );
+}

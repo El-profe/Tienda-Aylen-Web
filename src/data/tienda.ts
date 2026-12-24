@@ -42,6 +42,7 @@ export interface CategoriaProducto {
   titulo: string;
   descripcion: string;
   destacado?: string;
+  ejemplos: string[];
   consultaWhatsApp: string;
   acento: 'amber' | 'sky' | 'rose' | 'teal' | 'emerald';
 }
@@ -52,7 +53,8 @@ export const CATEGORIAS_PRODUCTOS: CategoriaProducto[] = [
     titulo: 'Pan del día',
     descripcion:
       'Pan fresco para la tarde y la cena. Llega todos los días desde las 4:00 p.m. en adelante.',
-    destacado: 'Llega desde las 16:00',
+    destacado: 'Desde las 16:00',
+    ejemplos: ['Pan casero', 'Pan de batalla', 'Para el té o cena'],
     consultaWhatsApp: 'Hola Tienda Aylen, quería consultar si ya llegó el pan de hoy.',
     acento: 'amber',
   },
@@ -61,6 +63,8 @@ export const CATEGORIAS_PRODUCTOS: CategoriaProducto[] = [
     titulo: 'Sodas y bebidas frías',
     descripcion:
       'Refrescos, sodas personales y familiares bien frías, agua y bebidas listas para llevar.',
+    destacado: 'Bien frías',
+    ejemplos: ['Sodas personales', 'Botellas familiares', 'Agua y jugos'],
     consultaWhatsApp: 'Hola Tienda Aylen, quería consultar qué sodas frías tienen disponibles.',
     acento: 'sky',
   },
@@ -69,6 +73,7 @@ export const CATEGORIAS_PRODUCTOS: CategoriaProducto[] = [
     titulo: 'Snacks y golosinas',
     descripcion:
       'Papas, galletas, dulces y antojos rápidos para compartir o picar a cualquier hora.',
+    ejemplos: ['Papas y bocaditos', 'Galletas', 'Dulces y chocolates'],
     consultaWhatsApp: 'Hola Tienda Aylen, quería consultar por snacks y golosinas.',
     acento: 'rose',
   },
@@ -77,7 +82,8 @@ export const CATEGORIAS_PRODUCTOS: CategoriaProducto[] = [
     titulo: 'Recargas y tarjetas',
     descripcion:
       'Recargas telefónicas al instante y tarjetas para que nunca te quedes sin saldo ni megas.',
-    destacado: 'Atención rápida',
+    destacado: 'Al instante',
+    ejemplos: ['Recargas de saldo', 'Paquetes de megas', 'Tarjetas físicas'],
     consultaWhatsApp: 'Hola Tienda Aylen, quiero hacer una recarga o consultar por tarjetas.',
     acento: 'teal',
   },
@@ -86,6 +92,7 @@ export const CATEGORIAS_PRODUCTOS: CategoriaProducto[] = [
     titulo: 'Abarrotes y básicos',
     descripcion:
       'Lo indispensable para tu cocina y hogar sin tener que caminar lejos ni hacer filas.',
+    ejemplos: ['Lácteos y huevos', 'Arroz, fideo y aceite', 'Artículos del hogar'],
     consultaWhatsApp: 'Hola Tienda Aylen, quería consultar si tienen un producto de abarrotes.',
     acento: 'emerald',
   },

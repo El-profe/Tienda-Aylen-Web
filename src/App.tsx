@@ -380,7 +380,7 @@ export function App() {
           id="ubicacion"
           className="scroll-mt-20 border-t border-amber-200/80 bg-[#FEF7E5]/60 sm:scroll-mt-24"
         >
-          <div className="mx-auto grid max-w-5xl gap-8 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-2 lg:items-center">
+          <div className="mx-auto grid max-w-5xl gap-8 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-2 lg:items-start">
             <RevealOnScroll>
               <div>
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-100 px-3 py-1 text-xs font-bold uppercase tracking-wider text-amber-900 ring-1 ring-amber-300">
@@ -473,7 +473,7 @@ export function App() {
                 <div className="mt-4 overflow-hidden rounded-2xl border border-amber-200 bg-amber-50/40 shadow-inner">
                   <iframe
                     title="Mapa de ubicación de Tienda Aylen en Trinidad, Nuevo Amanecer"
-                    src="https://www.google.com/maps?q=Tienda+Aylen,+Av+%2F+Principal+Nuevo+Amanecer,+C%2F+8+y,+Trinidad,+Bolivia&z=17&output=embed"
+                    src="https://maps.google.com/maps?cid=6351280702769048007&t=&z=17&ie=UTF8&iwloc=&output=embed"
                     className="h-56 w-full border-0 sm:h-64"
                     loading="lazy"
                     referrerPolicy="no-referrer-when-downgrade"

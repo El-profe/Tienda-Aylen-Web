@@ -6,8 +6,8 @@ export const TIENDA_INFO = {
   direccion: 'Av/Principal Nuevo Amanecer, C/ 8 y 9 entrada',
   googleMapsUrl: 'https://maps.app.goo.gl/ugVTiM4moiXYV4Ka9?g_st=aw',
   horarioApertura: '8:00 a.m.',
-  horarioCierre: '23:30 p.m.',
-  horaPan: 'Desde las 16:00 (4:00 p.m.) en adelante',
+  horarioCierre: '11:30 p.m.',
+  horaPan: 'Desde las 4:00 p.m. en adelante',
 } as const;
 
 export function crearLinkWhatsApp(mensaje: string): string {
@@ -32,7 +32,9 @@ export function obtenerEstadoActual(fecha = new Date()): EstadoHorario {
 
   return {
     abierto,
-    etiqueta: abierto ? 'Abierto ahora · hasta 23:30' : 'Cerrado · abrimos a las 8:00',
+    etiqueta: abierto
+      ? 'Abierto ahora · hasta 11:30 p.m.'
+      : 'Cerrado · abrimos a las 8:00 a.m.',
     panDisponible,
   };
 }
@@ -53,7 +55,7 @@ export const CATEGORIAS_PRODUCTOS: CategoriaProducto[] = [
     titulo: 'Pan del día',
     descripcion:
       'Pan fresco para la tarde y la cena. Llega todos los días desde las 4:00 p.m. en adelante.',
-    destacado: 'Desde las 16:00',
+    destacado: 'Desde las 4:00 p.m.',
     ejemplos: ['Pan casero', 'Pan de batalla', 'Para el té o cena'],
     consultaWhatsApp: 'Hola Tienda Aylen, quería consultar si ya llegó el pan de hoy.',
     acento: 'amber',
@@ -81,11 +83,22 @@ export const CATEGORIAS_PRODUCTOS: CategoriaProducto[] = [
     id: 'recargas',
     titulo: 'Recargas y tarjetas',
     descripcion:
-      'Recargas telefónicas al instante y tarjetas para que nunca te quedes sin saldo ni megas.',
-    destacado: 'Al instante',
-    ejemplos: ['Recargas de saldo', 'Paquetes de megas', 'Tarjetas físicas'],
-    consultaWhatsApp: 'Hola Tienda Aylen, quiero hacer una recarga o consultar por tarjetas.',
+      'Recargas telefónicas al instante y tarjetas para Entel, Tigo y Viva para que nunca te quedes sin saldo ni megas.',
+    destacado: 'Entel · Tigo · Viva',
+    ejemplos: ['Entel', 'Tigo', 'Viva'],
+    consultaWhatsApp:
+      'Hola Tienda Aylen, quiero hacer una recarga o consultar por tarjetas (Entel, Tigo o Viva).',
     acento: 'teal',
+  },
+  {
+    id: 'cerveza-gas',
+    titulo: 'Cerveza y gas',
+    descripcion:
+      'Cerveza fría en lata o botella lista para disfrutar y garrafas de gas domiciliario cuando las necesites.',
+    destacado: 'Fría y al paso',
+    ejemplos: ['Cerveza fría en lata', 'Cerveza en botella', 'Garrafas de gas'],
+    consultaWhatsApp: 'Hola Tienda Aylen, quería consultar por cerveza fría o garrafa de gas.',
+    acento: 'amber',
   },
   {
     id: 'abarrotes',

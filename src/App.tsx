@@ -1,5 +1,6 @@
 import {
   ArrowUpRight,
+  Beer,
   Clock,
   Coffee,
   Cookie,
@@ -7,6 +8,7 @@ import {
   MapPin,
   MessageCircle,
   Navigation,
+  QrCode,
   ShoppingBasket,
   Smartphone,
   Sparkles,
@@ -26,6 +28,7 @@ const ICONOS_CATEGORIA: Record<string, ReactNode> = {
   sodas: <CupSoda className="h-6 w-6" />,
   snacks: <Cookie className="h-6 w-6" />,
   recargas: <Smartphone className="h-6 w-6" />,
+  'cerveza-gas': <Beer className="h-6 w-6" />,
   abarrotes: <ShoppingBasket className="h-6 w-6" />,
 };
 
@@ -67,12 +70,12 @@ export function App() {
   );
 
   return (
-    <div className="min-h-screen bg-[#FFFDF7] text-[#2D160E]">
-      {/* Barra superior con detalle de toldo */}
+    <div id="inicio" className="min-h-screen bg-[#FFFDF7] text-[#2D160E]">
+      {/* Barra superior limpia con detalle de toldo */}
       <header className="sticky top-0 z-40 border-b border-amber-200/80 bg-[#FFFDF7]/95 backdrop-blur-md">
         <div className="awning-stripes h-1.5 w-full" aria-hidden="true" />
         <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-2.5 sm:px-6">
-          <a href="#" className="group flex items-center gap-3">
+          <a href="#inicio" className="group flex items-center gap-3">
             <img
               src={logoTiendaAylen}
               alt="Logo Tienda Aylen"
@@ -86,7 +89,7 @@ export function App() {
             </div>
           </a>
 
-          <nav className="hidden items-center gap-6 text-sm font-semibold text-[#5C3A2B] md:flex">
+          <nav className="flex items-center gap-4 text-sm font-semibold text-[#5C3A2B] sm:gap-6">
             <a href="#productos" className="transition hover:text-[#D91E24]">
               Productos
             </a>
@@ -94,33 +97,6 @@ export function App() {
               Horarios y Ubicación
             </a>
           </nav>
-
-          <div className="flex items-center gap-2.5">
-            <span
-              className={`hidden items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold sm:inline-flex ${
-                estado.abierto
-                  ? 'bg-emerald-50 text-emerald-800 ring-1 ring-emerald-200'
-                  : 'bg-amber-50 text-[#6B4433] ring-1 ring-amber-200'
-              }`}
-            >
-              <span
-                className={`h-2 w-2 rounded-full ${
-                  estado.abierto ? 'animate-pulse bg-emerald-500' : 'bg-amber-400'
-                }`}
-              />
-              {estado.etiqueta}
-            </span>
-
-            <a
-              href={whatsappGeneral}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-xl bg-[#16A34A] px-3.5 py-2 text-sm font-bold text-white shadow-sm transition hover:bg-[#15803D] active:scale-[0.98]"
-            >
-              <MessageCircle className="h-4 w-4" />
-              <span>WhatsApp</span>
-            </a>
-          </div>
         </div>
       </header>
 
@@ -140,9 +116,9 @@ export function App() {
             <div className="grid items-center gap-10 lg:grid-cols-12">
               {/* Columna de texto y acciones */}
               <div className="lg:col-span-7">
-                <div className="inline-flex items-center gap-2 rounded-full border border-amber-300/80 bg-white/85 px-3.5 py-1.5 text-xs font-bold text-[#2D160E] shadow-xs backdrop-blur-sm">
+                <div className="inline-flex items-center gap-2 rounded-full border border-amber-300/80 bg-white/90 px-3.5 py-1.5 text-xs font-bold text-[#2D160E] shadow-xs backdrop-blur-sm">
                   <span
-                    className={`h-2 w-2 rounded-full ${
+                    className={`h-2.5 w-2.5 rounded-full ${
                       estado.abierto ? 'animate-pulse bg-emerald-500' : 'bg-[#D91E24]'
                     }`}
                   />
@@ -151,12 +127,13 @@ export function App() {
 
                 <h1 className="font-display mt-5 text-4xl leading-[1.1] font-bold tracking-tight text-[#2D160E] sm:text-5xl">
                   Tu tienda de barrio en{' '}
-                  <span className="text-[#D91E24]">Nuevo Amanecer</span>, abierta hasta las 23:30
+                  <span className="text-[#D91E24]">Nuevo Amanecer</span>, abierta hasta las 11:30
+                  p.m.
                 </h1>
 
                 <p className="mt-4 max-w-xl text-base leading-relaxed text-[#5C3A2B] sm:text-lg">
-                  Pasa por tus compras rápidas, sodas bien frías, snacks, recargas y tarjetas. En la
-                  tarde recibimos{' '}
+                  Pasa por tus compras rápidas, sodas bien frías, cerveza, gas, recargas y tarjetas.
+                  En la tarde recibimos{' '}
                   <strong className="rounded-md bg-amber-200/70 px-1.5 py-0.5 font-bold text-[#2D160E]">
                     pan fresco desde las 4:00 p.m.
                   </strong>
@@ -183,6 +160,12 @@ export function App() {
                     <span>Cómo llegar en Maps</span>
                   </a>
                 </div>
+
+                {/* Insignia de métodos de pago */}
+                <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-amber-300/80 bg-white/85 px-3.5 py-1.5 text-xs font-bold text-[#2D160E] shadow-xs">
+                  <QrCode className="h-4 w-4 text-[#D91E24]" />
+                  <span>Aceptamos Efectivo y QR</span>
+                </div>
               </div>
 
               {/* Columna visual con el logo oficial */}
@@ -205,11 +188,11 @@ export function App() {
                   <div className="mt-4 flex flex-wrap justify-center gap-2 sm:mt-0">
                     <div className="flex items-center gap-1.5 rounded-full border border-amber-300 bg-white px-3.5 py-1.5 text-xs font-bold text-[#2D160E] shadow-md sm:absolute sm:-bottom-3 sm:left-0">
                       <Sparkles className="h-3.5 w-3.5 text-[#D91E24]" />
-                      <span>Pan fresco · 16:00</span>
+                      <span>Pan fresco · 4:00 p.m.</span>
                     </div>
                     <div className="flex items-center gap-1.5 rounded-full border border-red-200 bg-[#D91E24] px-3.5 py-1.5 text-xs font-bold text-white shadow-md sm:absolute sm:-right-2 sm:top-4">
                       <Clock className="h-3.5 w-3.5 text-amber-200" />
-                      <span>8:00 a 23:30</span>
+                      <span>8:00 a.m. – 11:30 p.m.</span>
                     </div>
                   </div>
                 </div>
@@ -238,7 +221,7 @@ export function App() {
                 <p className="mt-0.5 text-xs font-medium text-amber-900">
                   {estado.panDisponible
                     ? 'Horario de pan activo, consulta disponibilidad'
-                    : 'Llega cada tarde desde las 16:00'}
+                    : 'Llega cada tarde desde las 4:00 p.m.'}
                 </p>
               </div>
 
@@ -255,10 +238,13 @@ export function App() {
           </div>
 
           {/* Franja de toldo inferior */}
-          <div className="awning-stripes h-2.5 w-full border-t border-b border-red-900/10" aria-hidden="true" />
+          <div
+            className="awning-stripes h-2.5 w-full border-t border-b border-red-900/10"
+            aria-hidden="true"
+          />
         </section>
 
-        {/* Qué encuentras en la tienda */}
+        {/* Qué encuentras en la tienda (Grilla 3x2 simétrica) */}
         <section id="productos" className="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-16">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div className="max-w-2xl">
@@ -399,7 +385,7 @@ export function App() {
               </dl>
             </div>
 
-            {/* Tarjeta visual de acceso rápido */}
+            {/* Tarjeta visual de ubicación con mapa embebido y acceso rápido */}
             <div className="relative overflow-hidden rounded-3xl border-2 border-amber-300 bg-white p-6 shadow-md shadow-amber-900/5 sm:p-8">
               <div className="awning-stripes absolute inset-x-0 top-0 h-2" aria-hidden="true" />
 
@@ -419,15 +405,23 @@ export function App() {
                 </div>
               </div>
 
-              <h3 className="font-display mt-5 text-2xl font-bold text-[#2D160E]">
+              <h3 className="font-display mt-4 text-xl font-bold text-[#2D160E]">
                 ¿Vienes en camino o quieres consultar primero?
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-[#5C3A2B]">
-                Abre nuestra ubicación exacta en Google Maps o mándanos un mensaje para confirmar
-                pan, sodas frías o recargas.
-              </p>
 
-              <div className="mt-6 flex flex-col gap-3">
+              {/* Espacio visual para mapa de Google Maps embebido */}
+              <div className="mt-4 overflow-hidden rounded-2xl border border-amber-200 bg-amber-50/40 shadow-inner">
+                <iframe
+                  title="Mapa de ubicación de Tienda Aylen en Nuevo Amanecer"
+                  src="https://maps.google.com/maps?q=Av.%20Principal%20Nuevo%20Amanecer&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                  className="h-48 w-full border-0 sm:h-52"
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  allowFullScreen
+                />
+              </div>
+
+              <div className="mt-5 flex flex-col gap-3">
                 <a
                   href={TIENDA_INFO.googleMapsUrl}
                   target="_blank"
@@ -470,7 +464,28 @@ export function App() {
               Atención diaria de {TIENDA_INFO.horarioApertura} a {TIENDA_INFO.horarioCierre} ·
               WhatsApp {TIENDA_INFO.telefonoDisplay}
             </p>
+            <p className="mt-1.5 inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-amber-200">
+              <QrCode className="h-3.5 w-3.5 text-[#F5B81C]" />
+              <span>Aceptamos Efectivo y QR</span>
+            </p>
           </div>
+
+          <nav
+            aria-label="Navegación rápida del pie de página"
+            className="mt-1 flex flex-wrap items-center justify-center gap-2 text-xs font-semibold text-amber-200/90"
+          >
+            <a href="#inicio" className="transition hover:text-white">
+              Inicio
+            </a>
+            <span aria-hidden="true">·</span>
+            <a href="#productos" className="transition hover:text-white">
+              Productos
+            </a>
+            <span aria-hidden="true">·</span>
+            <a href="#ubicacion" className="transition hover:text-white">
+              Horarios y Ubicación
+            </a>
+          </nav>
         </div>
       </footer>
 

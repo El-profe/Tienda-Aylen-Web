@@ -473,7 +473,7 @@ export function App() {
                 <div className="mt-4 overflow-hidden rounded-2xl border border-amber-200 bg-amber-50/40 shadow-inner">
                   <iframe
                     title="Mapa de ubicación de Tienda Aylen en Trinidad, Nuevo Amanecer"
-                    src="https://maps.google.com/maps?q=-14.811136,-64.8740864&z=17&output=embed"
+                    src="https://maps.google.com/maps?q=Tienda+Aylen,+Trinidad,+Bolivia&z=17&output=embed"
                     className="h-56 w-full border-0 sm:h-64"
                     loading="lazy"
                     referrerPolicy="no-referrer-when-downgrade"

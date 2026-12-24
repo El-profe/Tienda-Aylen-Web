@@ -472,9 +472,9 @@ export function App() {
                 {/* Espacio visual para mapa de Google Maps embebido */}
                 <div className="mt-4 overflow-hidden rounded-2xl border border-amber-200 bg-amber-50/40 shadow-inner">
                   <iframe
-                    title="Mapa de ubicación de Tienda Aylen en Nuevo Amanecer"
-                    src="https://maps.google.com/maps?q=Av.%20Principal%20Nuevo%20Amanecer&t=&z=16&ie=UTF8&iwloc=&output=embed"
-                    className="h-48 w-full border-0 sm:h-52"
+                    title="Mapa de ubicación de Tienda Aylen en Trinidad, Nuevo Amanecer"
+                    src="https://www.google.com/maps?q=Tienda+Aylen,+Av+%2F+Principal+Nuevo+Amanecer,+C%2F+8+y,+Trinidad,+Bolivia&z=17&output=embed"
+                    className="h-56 w-full border-0 sm:h-64"
                     loading="lazy"
                     referrerPolicy="no-referrer-when-downgrade"
                     allowFullScreen

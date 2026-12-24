@@ -291,7 +291,10 @@ export function App() {
         </section>
 
         {/* Qué encuentras en la tienda (Grilla 3x2 simétrica) */}
-        <section id="productos" className="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-16">
+        <section
+          id="productos"
+          className="scroll-mt-20 mx-auto max-w-5xl px-4 py-12 sm:scroll-mt-24 sm:px-6 sm:py-16"
+        >
           <RevealOnScroll>
             <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
               <div className="max-w-2xl">
@@ -373,7 +376,10 @@ export function App() {
         </section>
 
         {/* Horarios y Ubicación */}
-        <section id="ubicacion" className="border-t border-amber-200/80 bg-[#FEF7E5]/60">
+        <section
+          id="ubicacion"
+          className="scroll-mt-20 border-t border-amber-200/80 bg-[#FEF7E5]/60 sm:scroll-mt-24"
+        >
           <div className="mx-auto grid max-w-5xl gap-8 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-2 lg:items-center">
             <RevealOnScroll>
               <div>

@@ -188,7 +188,7 @@ export function App() {
 
       <main>
         {/* Hero cálido con degradado radial sutil y logo protagonista */}
-        <section className="relative overflow-hidden bg-[radial-gradient(ellipse_at_top_right,_#FDE68A_0%,_#FEF4D8_38%,_#FFFDF7_100%)]">
+        <section className="relative flex min-h-[calc(100svh-4rem)] flex-col justify-between overflow-hidden bg-[radial-gradient(ellipse_at_top_right,_#FDE68A_0%,_#FEF4D8_38%,_#FFFDF7_100%)] lg:min-h-0">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute -top-24 right-0 h-80 w-80 rounded-full bg-[#F5B81C]/15 blur-3xl"
@@ -198,31 +198,39 @@ export function App() {
             className="pointer-events-none absolute -bottom-24 -left-16 h-72 w-72 rounded-full bg-[#D91E24]/10 blur-3xl"
           />
 
-          <div className="relative mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-16">
-            <div className="grid items-center gap-10 lg:grid-cols-12">
+          <div className="relative mx-auto flex w-full max-w-5xl flex-1 items-center px-4 py-12 sm:px-6 lg:py-16">
+            <div className="grid w-full items-center gap-10 lg:grid-cols-12">
               {/* Columna de texto y acciones */}
-              <div className="animate-fade-in-up lg:col-span-7">
-                <div className="inline-flex items-center gap-2 rounded-full border border-amber-300/80 bg-white/90 px-3.5 py-1.5 text-xs font-bold text-[#2D160E] shadow-xs backdrop-blur-sm">
-                  <span
-                    className={`h-2.5 w-2.5 rounded-full ${
-                      estado.abierto ? 'animate-pulse bg-emerald-500' : 'bg-[#D91E24]'
-                    }`}
-                  />
-                  <span>{estado.etiqueta}</span>
+              <div className="animate-fade-in-up flex flex-col items-center text-center lg:col-span-7 lg:items-start lg:text-left">
+                {/* Estado + Métodos de pago */}
+                <div className="flex flex-col items-center gap-2.5 lg:items-start">
+                  <div className="inline-flex items-center gap-2 rounded-full border border-amber-300/80 bg-white/90 px-3.5 py-1.5 text-xs font-bold text-[#2D160E] shadow-xs backdrop-blur-sm">
+                    <span
+                      className={`h-2.5 w-2.5 rounded-full ${
+                        estado.abierto ? 'animate-pulse bg-emerald-500' : 'bg-[#D91E24]'
+                      }`}
+                    />
+                    <span>{estado.etiqueta}</span>
+                  </div>
+
+                  <div className="inline-flex items-center gap-2 rounded-full border border-amber-300/80 bg-white/85 px-3.5 py-1 text-xs font-bold text-[#2D160E] shadow-xs">
+                    <QrCode className="h-3.5 w-3.5 text-[#D91E24]" />
+                    <span>Aceptamos Efectivo y QR</span>
+                  </div>
                 </div>
 
-                <h1 className="font-display mt-5 text-4xl leading-[1.1] font-bold tracking-tight text-[#2D160E] sm:text-5xl">
+                <h1 className="font-display mt-6 text-4xl leading-[1.12] font-bold tracking-tight text-[#2D160E] sm:text-5xl">
                   Tu tienda de barrio en{' '}
                   <span className="text-[#D91E24]">Nuevo Amanecer</span>, abierta hasta las 11:30
                   p.m.
                 </h1>
 
-                <p className="mt-4 max-w-xl text-base leading-relaxed text-[#5C3A2B] sm:text-lg">
+                <p className="mt-5 max-w-xl text-base leading-relaxed text-[#5C3A2B] sm:text-lg">
                   Pasa por tus compras rápidas, sodas bien frías, cerveza, gas, recargas y tarjetas.
                   En la tarde recibimos pan fresco desde las 4:00 p.m.
                 </p>
 
-                <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
+                <div className="mt-8 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:items-center sm:justify-center lg:justify-start">
                   <a
                     href={whatsappGeneral}
                     target="_blank"
@@ -242,12 +250,6 @@ export function App() {
                     <Navigation className="h-5 w-5" />
                     <span>Cómo llegar en Maps</span>
                   </a>
-                </div>
-
-                {/* Insignia de métodos de pago */}
-                <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-amber-300/80 bg-white/85 px-3.5 py-1.5 text-xs font-bold text-[#2D160E] shadow-xs">
-                  <QrCode className="h-4 w-4 text-[#D91E24]" />
-                  <span>Aceptamos Efectivo y QR</span>
                 </div>
               </div>
 

@@ -1,0 +1,92 @@
+export const TIENDA_INFO = {
+  nombre: 'Tienda Aylen',
+  lema: 'Tu tienda de barrio, abierta hasta tarde para lo que necesites.',
+  telefonoDisplay: '+591 76888191',
+  whatsappNumero: '59176888191',
+  direccion: 'Av/Principal Nuevo Amanecer, C/ 8 y 9 entrada',
+  googleMapsUrl: 'https://maps.app.goo.gl/ugVTiM4moiXYV4Ka9?g_st=aw',
+  horarioApertura: '8:00 a.m.',
+  horarioCierre: '23:30 p.m.',
+  horaPan: 'Desde las 16:00 (4:00 p.m.) en adelante',
+} as const;
+
+export function crearLinkWhatsApp(mensaje: string): string {
+  const texto = encodeURIComponent(mensaje);
+  return `https://wa.me/${TIENDA_INFO.whatsappNumero}?text=${texto}`;
+}
+
+export interface EstadoHorario {
+  abierto: boolean;
+  etiqueta: string;
+  panDisponible: boolean;
+}
+
+export function obtenerEstadoActual(fecha = new Date()): EstadoHorario {
+  const minutos = fecha.getHours() * 60 + fecha.getMinutes();
+  const apertura = 8 * 60; // 08:00
+  const cierre = 23 * 60 + 30; // 23:30
+  const horaPan = 16 * 60; // 16:00
+
+  const abierto = minutos >= apertura && minutos <= cierre;
+  const panDisponible = abierto && minutos >= horaPan;
+
+  return {
+    abierto,
+    etiqueta: abierto ? 'Abierto ahora · hasta 23:30' : 'Cerrado · abrimos a las 8:00',
+    panDisponible,
+  };
+}
+
+export interface CategoriaProducto {
+  id: string;
+  titulo: string;
+  descripcion: string;
+  destacado?: string;
+  consultaWhatsApp: string;
+  acento: 'amber' | 'sky' | 'rose' | 'teal' | 'emerald';
+}
+
+export const CATEGORIAS_PRODUCTOS: CategoriaProducto[] = [
+  {
+    id: 'pan',
+    titulo: 'Pan del día',
+    descripcion:
+      'Pan fresco para la tarde y la cena. Llega todos los días desde las 4:00 p.m. en adelante.',
+    destacado: 'Llega desde las 16:00',
+    consultaWhatsApp: 'Hola Tienda Aylen, quería consultar si ya llegó el pan de hoy.',
+    acento: 'amber',
+  },
+  {
+    id: 'sodas',
+    titulo: 'Sodas y bebidas frías',
+    descripcion:
+      'Refrescos, sodas personales y familiares bien frías, agua y bebidas listas para llevar.',
+    consultaWhatsApp: 'Hola Tienda Aylen, quería consultar qué sodas frías tienen disponibles.',
+    acento: 'sky',
+  },
+  {
+    id: 'snacks',
+    titulo: 'Snacks y golosinas',
+    descripcion:
+      'Papas, galletas, dulces y antojos rápidos para compartir o picar a cualquier hora.',
+    consultaWhatsApp: 'Hola Tienda Aylen, quería consultar por snacks y golosinas.',
+    acento: 'rose',
+  },
+  {
+    id: 'recargas',
+    titulo: 'Recargas y tarjetas',
+    descripcion:
+      'Recargas telefónicas al instante y tarjetas para que nunca te quedes sin saldo ni megas.',
+    destacado: 'Atención rápida',
+    consultaWhatsApp: 'Hola Tienda Aylen, quiero hacer una recarga o consultar por tarjetas.',
+    acento: 'teal',
+  },
+  {
+    id: 'abarrotes',
+    titulo: 'Abarrotes y básicos',
+    descripcion:
+      'Lo indispensable para tu cocina y hogar sin tener que caminar lejos ni hacer filas.',
+    consultaWhatsApp: 'Hola Tienda Aylen, quería consultar si tienen un producto de abarrotes.',
+    acento: 'emerald',
+  },
+];
